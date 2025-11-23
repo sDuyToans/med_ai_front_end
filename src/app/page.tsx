@@ -9,13 +9,14 @@ import { getExplanation, performOcr } from '@/app/actions';
 import { Loader2, RefreshCw, Terminal, Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { DayforceLogo } from '@/components/dayforce-logo';
+import { SsuLogo } from '@/components/ssu-logo';
 import { Card } from '@/components/ui/card';
 
 const logos = [
   "Google Developer",
   "Gemini AI",
   "Sheridan College",
-  "Sheridan Student Union",
+  <SsuLogo />,
   <DayforceLogo />,
   "Major League Hacking",
   "Sheridan FAST"
