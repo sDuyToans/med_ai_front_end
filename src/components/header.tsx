@@ -3,7 +3,7 @@ import { Stethoscope } from 'lucide-react';
 
 export function Header() {
   return (
-    <header className="bg-background">
+    <header className="bg-primary">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <div className="flex items-center">
             <Stethoscope className="h-8 w-8 text-foreground" />

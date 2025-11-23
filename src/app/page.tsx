@@ -66,17 +66,17 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-grow flex items-center justify-center">
+      <main className="flex-grow flex items-center justify-center bg-background">
         <div className="container mx-auto px-4 py-8 md:py-12">
-            <div className="bg-primary/50 rounded-lg p-8 md:p-16 text-center">
+            <div className="bg-white/70 rounded-lg p-8 md:p-16 text-center">
               <div className="max-w-3xl mx-auto">
                 <h1 className="text-3xl md:text-5xl font-bold font-headline text-foreground mb-4">
-                  Title
+                  Understand Your Prescription in Seconds
                 </h1>
                 <p className="text-lg text-muted-foreground mb-8">
-                  Subtitle
+                  Upload a photo of your prescription, and our AI will provide a clear, easy-to-understand explanation.
                 </p>
               </div>
 
@@ -121,7 +121,7 @@ export default function Home() {
             </div>
         </div>
       </main>
-      <footer className="py-12">
+      <footer className="py-12 bg-primary">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center space-x-4 mb-8 md:mb-0">
