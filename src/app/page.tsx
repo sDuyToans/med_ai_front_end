@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/header';
 import { ImageUpload } from '@/components/image-upload';
 import { ExplanationCard } from '@/components/explanation-card';
-import { getExplanation } from '@/app/actions';
+import { getExplanation, performOcr } from '@/app/actions';
 import { Loader2, RefreshCw, Terminal } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -34,22 +34,9 @@ export default function Home() {
       const formData = new FormData();
       formData.append('image', file);
 
-      // Call the local OCR service
-      const ocrResponse = await fetch('http://127.0.0.1:8000/ocr/check-image', {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!ocrResponse.ok) {
-        throw new Error(`OCR service failed with status: ${ocrResponse.status}`);
-      }
-
-      const ocrData = await ocrResponse.json();
+      // Call the server action to perform OCR
+      const ocrData = await performOcr(formData);
       
-      if (!ocrData.text) {
-        throw new Error('OCR service did not return any text.');
-      }
-
       const ocrText = ocrData.text;
       
       // Get explanation from AI using the OCR text

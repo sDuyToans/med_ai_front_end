@@ -10,7 +10,37 @@ export async function getExplanation(
     return result;
   } catch (error) {
     console.error('Error getting explanation from AI:', error);
-    // You might want to return a more structured error object
     throw new Error('Sorry, I was unable to generate an explanation at this time. Please try again later.');
+  }
+}
+
+export async function performOcr(formData: FormData): Promise<{ text: string }> {
+  try {
+    const ocrResponse = await fetch('http://127.0.0.1:8000/ocr/check-image', {
+      method: 'POST',
+      body: formData,
+    });
+
+    if (!ocrResponse.ok) {
+      const errorBody = await ocrResponse.text();
+      console.error('OCR service responded with an error:', ocrResponse.status, errorBody);
+      throw new Error(`OCR service failed with status: ${ocrResponse.status}. ${errorBody}`);
+    }
+
+    const ocrData = await ocrResponse.json();
+    
+    if (!ocrData.text) {
+      throw new Error('OCR service did not return any text.');
+    }
+    
+    return ocrData;
+
+  } catch (error) {
+    console.error('Error during OCR request:', error);
+    // Re-throw the error to be caught by the client-side component
+    if (error instanceof Error) {
+      throw new Error(`An error occurred during the OCR process: ${error.message}`);
+    }
+    throw new Error('An unknown error occurred during the OCR process.');
   }
 }
