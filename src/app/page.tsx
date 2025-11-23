@@ -31,9 +31,22 @@ export default function Home() {
     setImagePreview(URL.createObjectURL(file));
 
     try {
-      // In a real app, you would send the file to your backend here.
-      // The backend would do OCR, call Gemini, and return the explanation.
-      const result = await getExplanation('dummy OCR text for now');
+      const formData = new FormData();
+      formData.append('image', file);
+
+      const ocrResponse = await fetch('http://127.0.0.1:8000/ocr/check-image', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!ocrResponse.ok) {
+        throw new Error('OCR request failed');
+      }
+
+      const ocrData = await ocrResponse.json();
+      const ocrText = ocrData.text;
+      
+      const result = await getExplanation(ocrText);
       if (result.explanation) {
         setExplanation(result.explanation);
       } else {
