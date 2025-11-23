@@ -1,16 +1,17 @@
 import { Button } from '@/components/ui/button';
 import { Stethoscope } from 'lucide-react';
+import Link from 'next/link';
 
 export function Header() {
   return (
     <header className="bg-primary">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <div className="flex items-center">
+        <Link href="/" className="flex items-center">
             <Stethoscope className="h-8 w-8 text-foreground" />
             <h1 className="ml-3 text-2xl font-bold font-headline text-foreground">
             MediScan AI
             </h1>
-        </div>
+        </Link>
         <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-primary-foreground ml-12">
           <a href="#" className="hover:text-foreground">Products</a>
           <a href="#" className="hover:text-foreground">Community</a>
