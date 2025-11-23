@@ -13,7 +13,6 @@ import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from '@/components/ui/label';
 
-
 const logos = [
   { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 240, height: 40 },
   { src: '/img/gemini-logo.png', alt: 'Gemini AI', width: 133, height: 40 },
