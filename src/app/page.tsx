@@ -123,8 +123,8 @@ export default function Home() {
       </main>
       <footer className="py-12 bg-primary">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-left mb-8 md:mb-0 w-full">
+          <div className="flex flex-col items-center">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-left mb-8 w-full">
                 <div>
                     <h3 className="font-bold mb-4">Use cases</h3>
                     <ul className="space-y-2 text-muted-foreground">
@@ -162,14 +162,12 @@ export default function Home() {
                     </ul>
                 </div>
             </div>
-            <div className="flex flex-col items-center md:items-end">
-                <div className="flex items-center space-x-4">
-                    <Twitter className="h-6 w-6 text-muted-foreground hover:text-foreground" />
-                    <Instagram className="h-6 w-6 text-muted-foreground hover:text-foreground" />
-                    <Youtube className="h-6 w-6 text-muted-foreground hover:text-foreground" />
-                    <Linkedin className="h-6 w-6 text-muted-foreground hover:text-foreground" />
-                    <Github className="h-6 w-6 text-muted-foreground hover:text-foreground" />
-                </div>
+            <div className="flex items-center space-x-4">
+                <Twitter className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                <Instagram className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                <Youtube className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                <Linkedin className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                <Github className="h-6 w-6 text-muted-foreground hover:text-foreground" />
             </div>
           </div>
           <p className="text-center text-xs text-muted-foreground mt-12 px-4">Disclaimer: This tool is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment.</p>
