@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/header';
 import { ImageUpload } from '@/components/image-upload';
 import { ExplanationCard } from '@/components/explanation-card';
-import { getExplanation, performOcr } from '@/app/actions';
+import { performOcr } from '@/app/actions';
 import { Loader2, RefreshCw, Terminal, Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Card } from '@/components/ui/card';
@@ -44,18 +44,13 @@ export default function Home() {
     setImagePreview(URL.createObjectURL(file));
 
     try {
-      // Call the server action to perform OCR
-      const ocrData = await performOcr(file);
-      
-      const ocrText = ocrData.text;
-      
-      // Get explanation from AI using the OCR text
-      const result = await getExplanation(ocrText);
+      // Call the server action to perform OCR and get the explanation
+      const result = await performOcr(file);
 
       if (result.explanation) {
         setExplanation(result.explanation);
       } else {
-        setError('Failed to get an explanation from the AI. Please try again.');
+        setError('Failed to get an explanation. The service did not provide one.');
       }
     } catch (e: any) {
       console.error(e);

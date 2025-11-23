@@ -1,20 +1,6 @@
 'use server';
 
-import { explainPrescription, ExplainPrescriptionOutput } from '@/ai/flows/explain-prescription';
-
-export async function getExplanation(
-  ocrText: string
-): Promise<ExplainPrescriptionOutput> {
-  try {
-    const result = await explainPrescription({ ocrText });
-    return result;
-  } catch (error) {
-    console.error('Error getting explanation from AI:', error);
-    throw new Error('Sorry, I was unable to generate an explanation at this time. Please try again later.');
-  }
-}
-
-export async function performOcr(file: File): Promise<{ text: string }> {
+export async function performOcr(file: File): Promise<{ explanation: string }> {
   try {
     const formData = new FormData();
     formData.append('file', file);
@@ -32,13 +18,8 @@ export async function performOcr(file: File): Promise<{ text: string }> {
 
     const ocrData = await ocrResponse.json();
     
-    // The backend returns 'raw_text' but the frontend was expecting 'text'. Let's adapt.
-    if (ocrData.raw_text) {
-        return { text: ocrData.raw_text };
-    }
-    
-    if (!ocrData.text) {
-      throw new Error('OCR service did not return any text.');
+    if (!ocrData.explanation) {
+      throw new Error('OCR service did not return an explanation.');
     }
     
     return ocrData;
