@@ -15,13 +15,13 @@ import { Label } from '@/components/ui/label';
 
 
 const logos = [
-  { src: 'https://picsum.photos/seed/google/240/40', alt: 'Google Developer', width: 240, height: 40 },
-  { src: 'https://picsum.photos/seed/gemini/133/40', alt: 'Gemini AI', width: 133, height: 40 },
-  { src: 'https://picsum.photos/seed/sheridan/150/40', alt: 'Sheridan College', width: 150, height: 40 },
-  { src: 'https://picsum.photos/seed/ssu/80/40', alt: 'Sheridan Student Union', width: 80, height: 40 },
-  { src: 'https://picsum.photos/seed/dayforce/160/40', alt: 'Dayforce', width: 160, height: 40 },
-  { src: 'https://picsum.photos/seed/mlh/96/40', alt: 'Major League Hacking', width: 96, height: 40 },
-  { src: 'https://picsum.photos/seed/fast/200/40', alt: 'Sheridan FAST', width: 200, height: 40 },
+  { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 240, height: 40 },
+  { src: '/img/gemini-logo.png', alt: 'Gemini AI', width: 133, height: 40 },
+  { src: '/img/sheridan-logo.png', alt: 'Sheridan College', width: 150, height: 40 },
+  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 80, height: 40 },
+  { src: '/img/dayforce-logo.png', alt: 'Dayforce', width: 160, height: 40 },
+  { src: '/img/mlh-logo.png', alt: 'Major League Hacking', width: 96, height: 40 },
+  { src: '/img/fast-logo.png', alt: 'Sheridan FAST', width: 200, height: 40 },
 ];
 
 const languages = [
