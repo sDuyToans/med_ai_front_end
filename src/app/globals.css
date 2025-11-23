@@ -4,13 +4,13 @@
 
 @layer base {
   :root {
-    --background: 206 100% 97%;
+    --background: 0 100% 97%;
     --foreground: 224 71% 4%;
     --card: 0 0% 100%;
     --card-foreground: 224 71% 4%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 71% 4%;
-    --primary: 180 44% 78%;
+    --primary: 178 72% 82%;
     --primary-foreground: 224 71% 4%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 240 5.9% 10%;
