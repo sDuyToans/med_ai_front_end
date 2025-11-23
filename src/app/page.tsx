@@ -8,13 +8,14 @@ import { ExplanationCard } from '@/components/explanation-card';
 import { getExplanation, performOcr } from '@/app/actions';
 import { Loader2, RefreshCw, Terminal, Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { DayforceLogo } from '@/components/dayforce-logo';
 
 const logos = [
   "Google Developer",
   "Gemini AI",
   "Sheridan College",
   "Sheridan Student Union",
-  "Dayforce",
+  <DayforceLogo />,
   "Major League Hacking",
   "Sheridan FAST"
 ];
@@ -137,8 +138,12 @@ export default function Home() {
             <div className="w-full flex">
               <div className="flex animate-scroll group-hover:pause">
                 {[...logos, ...logos].map((logo, index) => (
-                  <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center">
-                    <span className="text-xl font-semibold text-primary-foreground/80">{logo}</span>
+                  <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center h-10">
+                    {typeof logo === 'string' ? (
+                      <span className="text-xl font-semibold text-primary-foreground/80">{logo}</span>
+                    ) : (
+                      logo
+                    )}
                   </div>
                 ))}
               </div>
