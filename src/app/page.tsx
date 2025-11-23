@@ -15,13 +15,13 @@ import { Label } from '@/components/ui/label';
 
 
 const logos = [
-  { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 240, height: 40, component: null },
-  { src: '/img/gemini-ai-logo.png', alt: 'Gemini AI', width: 133, height: 40, component: null },
-  { src: '/img/sheridan-college-logo.png', alt: 'Sheridan College', width: 150, height: 40, component: null },
-  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 80, height: 40, component: null },
-  { src: '/img/dayforce-logo.png', alt: 'Dayforce', width: 160, height: 40, component: null },
-  { src: '/img/mlh-logo.png', alt: 'Major League Hacking', width: 96, height: 40, component: null },
-  { src: '/img/sheridan-fast-logo.png', alt: 'Sheridan FAST', width: 200, height: 40, component: null },
+  { src: 'https://picsum.photos/seed/google/240/40', alt: 'Google Developer', width: 240, height: 40 },
+  { src: 'https://picsum.photos/seed/gemini/133/40', alt: 'Gemini AI', width: 133, height: 40 },
+  { src: 'https://picsum.photos/seed/sheridan/150/40', alt: 'Sheridan College', width: 150, height: 40 },
+  { src: 'https://picsum.photos/seed/ssu/80/40', alt: 'Sheridan Student Union', width: 80, height: 40 },
+  { src: 'https://picsum.photos/seed/dayforce/160/40', alt: 'Dayforce', width: 160, height: 40 },
+  { src: 'https://picsum.photos/seed/mlh/96/40', alt: 'Major League Hacking', width: 96, height: 40 },
+  { src: 'https://picsum.photos/seed/fast/200/40', alt: 'Sheridan FAST', width: 200, height: 40 },
 ];
 
 const languages = [
@@ -58,11 +58,9 @@ export default function Home() {
     try {
       // Call the server action to perform OCR and get the explanation
       const ocrResult = await performOcr(file, language);
-      if (ocrResult.explanation) {
-        setExplanation(ocrResult.explanation);
-      } else {
-        setError('Failed to get an explanation. The service did not provide one.');
-      }
+      const explanationResult = await getExplanation({ prescriptionText: ocrResult.raw_text });
+      setExplanation(explanationResult.explanation);
+
     } catch (e: any) {
       console.error(e);
       setError(`An error occurred: ${e.message}`);
