@@ -48,8 +48,14 @@ const summarizePrescriptionFlow = ai.defineFlow(
     outputSchema: SummarizePrescriptionOutputSchema,
     stream: true,
   },
-  async input => {
+  async (input, streamingCallback) => {
     const {stream} = await summarizePrescriptionPrompt(input);
-    return {stream};
+    for await (const chunk of stream) {
+      streamingCallback(chunk);
+    }
+    // Since the output schema expects a 'summary' field but we are streaming,
+    // we return an empty object that will be filled by the stream.
+    // The final aggregated object from the stream will satisfy the schema.
+    return {};
   }
 );
