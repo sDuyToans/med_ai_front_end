@@ -1,16 +1,15 @@
 'use client';
 
-import Image from 'next/image';
 import { Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 
-const logos = [
-  { src: '/img/Google.png', alt: 'Google Developer', width: 144, height: 40, hint: 'Google logo' },
-  { src: '/img/gemini.jpg', alt: 'Gemini AI', width: 144, height: 40, hint: 'Gemini logo' },
-  { src: '/img/Sheridan.jpg', alt: 'Sheridan College', width: 144, height: 40, hint: 'Sheridan logo' },
-  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 144, height: 40, hint: 'SSU logo' },
-  { src: '/img/dayforce.png', alt: 'Dayforce', width: 144, height: 40, hint: 'Dayforce logo' },
-  { src: '/img/mlh.jpg', alt: 'Major League Hacking', width: 144, height: 40, hint: 'MLH logo' },
-  { src: '/img/fast.png', alt: 'Sheridan FAST', width: 144, height: 40, hint: 'FAST logo' },
+const sponsors = [
+  'Google Developer',
+  'Gemini AI',
+  'Sheridan College',
+  'Sheridan Student Union',
+  'Dayforce',
+  'Major League Hacking',
+  'Sheridan FAST',
 ];
 
 export function Footer() {
@@ -21,9 +20,9 @@ export function Footer() {
                     <h2 className="text-2xl font-bold text-primary-foreground mb-8">Our Sponsors</h2>
                     <div className="w-full flex">
                         <div className="flex animate-scroll group-hover:pause">
-                            {[...logos, ...logos].map((logo, index) => (
+                            {[...sponsors, ...sponsors].map((sponsor, index) => (
                                 <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center h-12 mx-4">
-                                    <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="object-contain h-10 w-auto" data-ai-hint={logo.hint} />
+                                    <span className="text-lg font-semibold text-primary-foreground">{sponsor}</span>
                                 </div>
                             ))}
                         </div>
