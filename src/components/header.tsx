@@ -11,7 +11,7 @@ export function Header() {
             MediScan AI
             </h1>
         </div>
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-muted-foreground">
+        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-muted-foreground ml-12">
           <a href="#" className="hover:text-foreground">Products</a>
           <a href="#" className="hover:text-foreground">Community</a>
           <a href="#" className="hover:text-foreground">Resources</a>
