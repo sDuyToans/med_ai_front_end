@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Stethoscope } from 'lucide-react';
+import { Pill } from 'lucide-react';
 import Link from 'next/link';
 
 export function Header() {
@@ -8,7 +8,7 @@ export function Header() {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center">
             <div className="p-2 bg-primary rounded-full">
-                <Stethoscope className="h-6 w-6 text-primary-foreground" />
+                <Pill className="h-6 w-6 text-primary-foreground" />
             </div>
             <h1 className="ml-3 text-2xl font-bold font-headline text-foreground">
             MediScan AI
