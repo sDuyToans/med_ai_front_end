@@ -17,7 +17,7 @@ export async function getExplanation(
 export async function performOcr(file: File): Promise<{ text: string }> {
   try {
     const formData = new FormData();
-    formData.append('image', file);
+    formData.append('file', file);
 
     const ocrResponse = await fetch('https://nonethnologic-inconsolably-millie.ngrok-free.dev/ocr/check-image', {
       method: 'POST',
@@ -31,6 +31,11 @@ export async function performOcr(file: File): Promise<{ text: string }> {
     }
 
     const ocrData = await ocrResponse.json();
+    
+    // The backend returns 'raw_text' but the frontend was expecting 'text'. Let's adapt.
+    if (ocrData.raw_text) {
+        return { text: ocrData.raw_text };
+    }
     
     if (!ocrData.text) {
       throw new Error('OCR service did not return any text.');
