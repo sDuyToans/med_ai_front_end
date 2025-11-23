@@ -20,6 +20,7 @@ const languages = [
     { value: 'fr', label: 'French' },
     { value: 'de', label: 'German' },
     { value: 'vi', label: 'Vietnamese' },
+    { value: 'fil', label: 'Filipino' },
 ]
 
 
@@ -46,10 +47,23 @@ export default function Home() {
     setImagePreview(URL.createObjectURL(file));
 
     try {
-      // Call the server action to perform OCR and get the explanation
       const ocrResult = await performOcr(file, language);
-      const explanationResult = await getExplanation({ prescriptionText: ocrResult.raw_text });
-      setExplanation(explanationResult.explanation);
+      
+      let finalExplanation: string;
+
+      if (language === 'en' && ocrResult.raw_text) {
+        // For English, get explanation from Genkit AI
+        const explanationResult = await getExplanation({ prescriptionText: ocrResult.raw_text });
+        finalExplanation = explanationResult.explanation;
+      } else {
+        // For other languages, use the explanation from the backend
+        if (!ocrResult.explanation) {
+          throw new Error('The service did not provide a translated explanation.');
+        }
+        finalExplanation = ocrResult.explanation;
+      }
+      
+      setExplanation(finalExplanation);
 
     } catch (e: any) {
       console.error(e);
