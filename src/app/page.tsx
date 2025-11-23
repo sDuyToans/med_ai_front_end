@@ -14,13 +14,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from '@/components/ui/label';
 
 const logos = [
-  { src: '/img/Google.png', alt: 'Google Developer', width: 240, height: 40 },
-  { src: '/img/gemini.jpg', alt: 'Gemini AI', width: 133, height: 40 },
-  { src: '/img/Sheridan.jpg', alt: 'Sheridan College', width: 150, height: 40 },
-  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 80, height: 40 },
-  { src: '/img/dayforce.png', alt: 'Dayforce', width: 160, height: 40 },
-  { src: '/img/mlh.jpg', alt: 'Major League Hacking', width: 96, height: 40 },
-  { src: '/img/fast.png', alt: 'Sheridan FAST', width: 200, height: 40 },
+  { src: '/img/Google.png', alt: 'Google Developer' },
+  { src: '/img/gemini.jpg', alt: 'Gemini AI' },
+  { src: '/img/Sheridan.jpg', alt: 'Sheridan College' },
+  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union' },
+  { src: '/img/dayforce.png', alt: 'Dayforce' },
+  { src: '/img/mlh.jpg', alt: 'Major League Hacking' },
+  { src: '/img/fast.png', alt: 'Sheridan FAST' },
 ];
 
 const languages = [
@@ -158,7 +158,7 @@ export default function Home() {
               <div className="flex animate-scroll group-hover:pause">
                 {[...logos, ...logos].map((logo, index) => (
                   <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center h-12 mx-4">
-                    <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="object-contain" />
+                    <img src={logo.src} alt={logo.alt} className="object-contain h-10 w-auto" />
                   </div>
                 ))}
               </div>
