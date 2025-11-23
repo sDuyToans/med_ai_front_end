@@ -4,13 +4,13 @@ import Image from 'next/image';
 import { Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 
 const logos = [
-  { src: 'https://picsum.photos/seed/google/144/40', alt: 'Google Developer', width: 144, height: 40, hint: 'Google logo' },
-  { src: 'https://picsum.photos/seed/gemini/144/40', alt: 'Gemini AI', width: 144, height: 40, hint: 'Gemini logo' },
-  { src: 'https://picsum.photos/seed/sheridan/144/40', alt: 'Sheridan College', width: 144, height: 40, hint: 'Sheridan logo' },
-  { src: 'https://picsum.photos/seed/ssu/144/40', alt: 'Sheridan Student Union', width: 144, height: 40, hint: 'SSU logo' },
-  { src: 'https://picsum.photos/seed/dayforce/144/40', alt: 'Dayforce', width: 144, height: 40, hint: 'Dayforce logo' },
-  { src: 'https://picsum.photos/seed/mlh/144/40', alt: 'Major League Hacking', width: 144, height: 40, hint: 'MLH logo' },
-  { src: 'https://picsum.photos/seed/fast/144/40', alt: 'Sheridan FAST', width: 144, height: 40, hint: 'FAST logo' },
+  { src: '/img/Google.png', alt: 'Google Developer', width: 144, height: 40, hint: 'Google logo' },
+  { src: '/img/gemini.jpg', alt: 'Gemini AI', width: 144, height: 40, hint: 'Gemini logo' },
+  { src: '/img/Sheridan.jpg', alt: 'Sheridan College', width: 144, height: 40, hint: 'Sheridan logo' },
+  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 144, height: 40, hint: 'SSU logo' },
+  { src: '/img/dayforce.png', alt: 'Dayforce', width: 144, height: 40, hint: 'Dayforce logo' },
+  { src: '/img/mlh.jpg', alt: 'Major League Hacking', width: 144, height: 40, hint: 'MLH logo' },
+  { src: '/img/fast.png', alt: 'Sheridan FAST', width: 144, height: 40, hint: 'FAST logo' },
 ];
 
 export function Footer() {
