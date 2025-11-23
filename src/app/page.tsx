@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/header';
 import { ImageUpload } from '@/components/image-upload';
@@ -8,20 +9,18 @@ import { ExplanationCard } from '@/components/explanation-card';
 import { getExplanation, performOcr } from '@/app/actions';
 import { Loader2, RefreshCw, Terminal, Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { DayforceLogo } from '@/components/dayforce-logo';
-import { SsuLogo } from '@/components/ssu-logo';
 import { Card } from '@/components/ui/card';
-import { MlhLogo } from '@/components/mlh-logo';
 
 const logos = [
-  "Google Developer",
-  "Gemini AI",
-  "Sheridan College",
-  <SsuLogo />,
-  <DayforceLogo />,
-  <MlhLogo />,
-  "Sheridan FAST"
+  { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 150, height: 25 },
+  { src: '/img/gemini-ai-logo.png', alt: 'Gemini AI', width: 100, height: 30 },
+  { src: '/img/sheridan-college-logo.png', alt: 'Sheridan College', width: 150, height: 40 },
+  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 80, height: 40 },
+  { src: '/img/dayforce-logo.png', alt: 'Dayforce', width: 120, height: 30 },
+  { src: '/img/mlh-logo.png', alt: 'Major League Hacking', width: 120, height: 50 },
+  { src: '/img/sheridan-fast-logo.png', alt: 'Sheridan FAST', width: 150, height: 30 },
 ];
+
 
 export default function Home() {
   const [explanation, setExplanation] = useState<string | null>(null);
@@ -141,12 +140,8 @@ export default function Home() {
             <div className="w-full flex">
               <div className="flex animate-scroll group-hover:pause">
                 {[...logos, ...logos].map((logo, index) => (
-                  <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center h-10">
-                    {typeof logo === 'string' ? (
-                      <span className="text-xl font-semibold text-secondary-foreground/80">{logo}</span>
-                    ) : (
-                      <div className="text-secondary-foreground/80">{logo}</div>
-                    )}
+                  <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center h-12 mx-4">
+                    <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="object-contain" />
                   </div>
                 ))}
               </div>
