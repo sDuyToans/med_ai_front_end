@@ -16,7 +16,7 @@ export async function getExplanation(
 
 export async function performOcr(formData: FormData): Promise<{ text: string }> {
   try {
-    const ocrResponse = await fetch('http://127.0.0.1:8000/ocr/check-image', {
+    const ocrResponse = await fetch('https://nonethnologic-inconsolably-millie.ngrok-free.dev/ocr/check-image', {
       method: 'POST',
       body: formData,
     });
