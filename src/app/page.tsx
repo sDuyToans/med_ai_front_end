@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/header';
 import { ImageUpload } from '@/components/image-upload';
@@ -14,9 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from '@/components/ui/label';
 
 const logos = [
-  { src: '/img/Google.png', alt: 'Google Developer' },
+  { src: '/img/google.png', alt: 'Google Developer' },
   { src: '/img/gemini.jpg', alt: 'Gemini AI' },
-  { src: '/img/Sheridan.jpg', alt: 'Sheridan College' },
+  { src: '/img/sheridan.jpg', alt: 'Sheridan College' },
   { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union' },
   { src: '/img/dayforce.png', alt: 'Dayforce' },
   { src: '/img/mlh.jpg', alt: 'Major League Hacking' },
