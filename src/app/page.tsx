@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -11,15 +12,16 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from '@/components/ui/label';
+import Image from 'next/image';
 
 const logos = [
-  { src: '/img/google.png', alt: 'Google Developer' },
-  { src: '/img/gemini.jpg', alt: 'Gemini AI' },
-  { src: '/img/sheridan.jpg', alt: 'Sheridan College' },
-  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union' },
-  { src: '/img/dayforce.png', alt: 'Dayforce' },
-  { src: '/img/mlh.jpg', alt: 'Major League Hacking' },
-  { src: '/img/fast.png', alt: 'Sheridan FAST' },
+  { src: '/img/google.png', alt: 'Google Developer', width: 144, height: 40 },
+  { src: '/img/gemini.jpg', alt: 'Gemini AI', width: 144, height: 40 },
+  { src: '/img/sheridan.jpg', alt: 'Sheridan College', width: 144, height: 40 },
+  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 144, height: 40 },
+  { src: '/img/dayforce.png', alt: 'Dayforce', width: 144, height: 40 },
+  { src: '/img/mlh.jpg', alt: 'Major League Hacking', width: 144, height: 40 },
+  { src: '/img/fast.png', alt: 'Sheridan FAST', width: 144, height: 40 },
 ];
 
 const languages = [
@@ -157,7 +159,7 @@ export default function Home() {
               <div className="flex animate-scroll group-hover:pause">
                 {[...logos, ...logos].map((logo, index) => (
                   <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center h-12 mx-4">
-                    <img src={logo.src} alt={logo.alt} className="object-contain h-10 w-auto" />
+                    <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="object-contain h-10 w-auto" />
                   </div>
                 ))}
               </div>
