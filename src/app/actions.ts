@@ -1,6 +1,7 @@
 'use server';
+import { getExplanation } from '@/ai/flows/explain-prescription';
 
-export async function performOcr(file: File, lang: string): Promise<{ raw_text: string }> {
+export async function performOcr(file: File, lang: string): Promise<{ raw_text: string, explanation: string }> {
   try {
     const formData = new FormData();
     formData.append('file', file);
@@ -33,3 +34,5 @@ export async function performOcr(file: File, lang: string): Promise<{ raw_text: 
     throw new Error('An unknown error occurred during the OCR process.');
   }
 }
+
+export { getExplanation };

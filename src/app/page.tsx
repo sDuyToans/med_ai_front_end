@@ -6,13 +6,13 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/header';
 import { ImageUpload } from '@/components/image-upload';
 import { ExplanationCard } from '@/components/explanation-card';
-import { performOcr } from '@/app/actions';
-import { summarizePrescription } from '@/ai/flows/summarize-prescription';
+import { performOcr, getExplanation } from '@/app/actions';
 import { Loader2, RefreshCw, Terminal, Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from '@/components/ui/label';
+
 
 const logos = [
   { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 240, height: 40, component: null },
@@ -58,13 +58,8 @@ export default function Home() {
     try {
       // Call the server action to perform OCR and get the explanation
       const ocrResult = await performOcr(file, language);
-
-      if (ocrResult.raw_text) {
-        setExplanation(''); // Initialize explanation for streaming
-        const stream = await summarizePrescription({ prescriptionText: ocrResult.raw_text });
-        for await (const chunk of stream) {
-            setExplanation(prev => (prev || '') + chunk.summary);
-        }
+      if (ocrResult.explanation) {
+        setExplanation(ocrResult.explanation);
       } else {
         setError('Failed to get an explanation. The service did not provide one.');
       }
@@ -123,7 +118,7 @@ export default function Home() {
                   </div>
                 )}
 
-                {isLoading && !explanation && (
+                {isLoading && (
                   <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed border-border rounded-lg bg-card/50">
                     <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
                     <p className="text-muted-foreground">Scanning and analyzing your prescription...</p>
@@ -141,20 +136,18 @@ export default function Home() {
                   </Alert>
                 )}
 
-                {imagePreview && (!isLoading || explanation) && (explanation || error) && (
+                {imagePreview && !isLoading && (explanation || error) &&(
                   <div className="space-y-8">
                     <div className="relative group">
                       <img src={imagePreview} alt="Prescription preview" className="rounded-lg shadow-lg mx-auto max-h-96 w-full object-contain bg-white p-2" />
                     </div>
                     {explanation && <ExplanationCard explanation={explanation} />}
-                    { !isLoading &&
-                      <div className="text-center mt-8">
-                        <Button onClick={handleReset} variant="outline" size="lg">
-                          <RefreshCw className="mr-2 h-4 w-4" />
-                          Scan Another Prescription
-                        </Button>
-                      </div>
-                    }
+                    <div className="text-center mt-8">
+                      <Button onClick={handleReset} variant="outline" size="lg">
+                        <RefreshCw className="mr-2 h-4 w-4" />
+                        Scan Another Prescription
+                      </Button>
+                    </div>
                   </div>
                 )}
               </div>
