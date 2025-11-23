@@ -25,8 +25,9 @@ export type SummarizePrescriptionOutput = z.infer<typeof SummarizePrescriptionOu
 
 export async function summarizePrescription(
   input: SummarizePrescriptionInput
-): Promise<SummarizePrescriptionOutput> {
-  return summarizePrescriptionFlow(input);
+) {
+  const {stream} = await summarizePrescriptionFlow(input);
+  return stream;
 }
 
 const summarizePrescriptionPrompt = ai.definePrompt({
@@ -35,7 +36,7 @@ const summarizePrescriptionPrompt = ai.definePrompt({
   output: {schema: SummarizePrescriptionOutputSchema},
   prompt: `You are a helpful AI assistant specializing in summarizing medical prescriptions.
 
-  Please summarize the following prescription information into a few key bullet points regarding what the user should be aware of. Focus on dosage, frequency, and any important warnings or side effects.
+  Please summarize the following prescription information into a few key bullet points regarding what the user should be aware of. Focus on dosage, frequency, and any important warnings or side effects. The output should be well-formatted markdown.
 
   Prescription Text: {{{prescriptionText}}}`,
 });
@@ -45,9 +46,10 @@ const summarizePrescriptionFlow = ai.defineFlow(
     name: 'summarizePrescriptionFlow',
     inputSchema: SummarizePrescriptionInputSchema,
     outputSchema: SummarizePrescriptionOutputSchema,
+    stream: true,
   },
   async input => {
-    const {output} = await summarizePrescriptionPrompt(input);
-    return output!;
+    const {stream} = await summarizePrescriptionPrompt(input);
+    return {stream};
   }
 );

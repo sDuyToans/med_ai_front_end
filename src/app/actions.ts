@@ -1,6 +1,6 @@
 'use server';
 
-export async function performOcr(file: File, lang: string): Promise<{ explanation: string }> {
+export async function performOcr(file: File, lang: string): Promise<{ raw_text: string }> {
   try {
     const formData = new FormData();
     formData.append('file', file);
@@ -18,8 +18,8 @@ export async function performOcr(file: File, lang: string): Promise<{ explanatio
 
     const ocrData = await ocrResponse.json();
     
-    if (!ocrData.explanation) {
-      throw new Error('OCR service did not return an explanation.');
+    if (!ocrData.raw_text) {
+      throw new Error('OCR service did not return raw text.');
     }
     
     return ocrData;
