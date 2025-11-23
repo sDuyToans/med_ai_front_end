@@ -3,16 +3,17 @@ export const SsuLogo = () => (
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 240 100"
     className="h-10 w-auto"
+    fill="currentColor"
   >
     <text
       x="50%"
-      y="60%"
+      y="50%"
       dominantBaseline="middle"
       textAnchor="middle"
       fontFamily="Arial, sans-serif"
       fontSize="80"
       fontWeight="bold"
-      fill="#FFFFFF"
+      className="text-secondary-foreground"
     >
       SSU
     </text>
