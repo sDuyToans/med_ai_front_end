@@ -1,0 +1,43 @@
+'use client';
+
+import Image from 'next/image';
+import { Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
+
+const logos = [
+  { src: '/img/google.png', alt: 'Google Developer', width: 144, height: 40 },
+  { src: '/img/gemini.jpg', alt: 'Gemini AI', width: 144, height: 40 },
+  { src: '/img/sheridan.jpg', alt: 'Sheridan College', width: 144, height: 40 },
+  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 144, height: 40 },
+  { src: '/img/dayforce.png', alt: 'Dayforce', width: 144, height: 40 },
+  { src: '/img/mlh.jpg', alt: 'Major League Hacking', width: 144, height: 40 },
+  { src: '/img/fast.png', alt: 'Sheridan FAST', width: 144, height: 40 },
+];
+
+export function Footer() {
+    return (
+        <footer className="py-12 bg-primary">
+            <div className="container mx-auto px-4">
+                <div className="relative overflow-hidden group flex flex-col items-center">
+                    <div className="w-full flex">
+                        <div className="flex animate-scroll group-hover:pause">
+                            {[...logos, ...logos].map((logo, index) => (
+                                <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center h-12 mx-4">
+                                    <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="object-contain h-10 w-auto" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="flex items-center space-x-4 mt-12">
+                        <Twitter className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                        <Instagram className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                        <Youtube className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                        <Linkedin className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                        <Github className="h-6 w-6 text-muted-foreground hover:text-foreground" />
+                    </div>
+                </div>
+                <p className="text-center text-xs text-muted-foreground mt-12 px-4">Disclaimer: This tool is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment.</p>
+            </div>
+        </footer>
+    );
+}
