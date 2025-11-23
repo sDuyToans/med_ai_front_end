@@ -11,6 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { DayforceLogo } from '@/components/dayforce-logo';
 import { SsuLogo } from '@/components/ssu-logo';
 import { Card } from '@/components/ui/card';
+import { MlhLogo } from '@/components/mlh-logo';
 
 const logos = [
   "Google Developer",
@@ -18,7 +19,7 @@ const logos = [
   "Sheridan College",
   <SsuLogo />,
   <DayforceLogo />,
-  "Major League Hacking",
+  <MlhLogo />,
   "Sheridan FAST"
 ];
 
