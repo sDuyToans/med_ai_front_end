@@ -12,13 +12,13 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Card } from '@/components/ui/card';
 
 const logos = [
-  { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 150, height: 25, component: null },
-  { src: '/img/gemini-ai-logo.png', alt: 'Gemini AI', width: 100, height: 30, component: null },
+  { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 240, height: 40, component: null },
+  { src: '/img/gemini-ai-logo.png', alt: 'Gemini AI', width: 133, height: 40, component: null },
   { src: '/img/sheridan-college-logo.png', alt: 'Sheridan College', width: 150, height: 40, component: null },
   { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 80, height: 40, component: null },
-  { src: '/img/dayforce-logo.png', alt: 'Dayforce', width: 120, height: 30, component: null },
-  { src: '/img/mlh-logo.png', alt: 'Major League Hacking', width: 120, height: 50, component: null },
-  { src: '/img/sheridan-fast-logo.png', alt: 'Sheridan FAST', width: 150, height: 30, component: null },
+  { src: '/img/dayforce-logo.png', alt: 'Dayforce', width: 160, height: 40, component: null },
+  { src: '/img/mlh-logo.png', alt: 'Major League Hacking', width: 96, height: 40, component: null },
+  { src: '/img/sheridan-fast-logo.png', alt: 'Sheridan FAST', width: 200, height: 40, component: null },
 ];
 
 
