@@ -14,8 +14,11 @@ export async function getExplanation(
   }
 }
 
-export async function performOcr(formData: FormData): Promise<{ text: string }> {
+export async function performOcr(file: File): Promise<{ text: string }> {
   try {
+    const formData = new FormData();
+    formData.append('image', file);
+
     const ocrResponse = await fetch('https://nonethnologic-inconsolably-millie.ngrok-free.dev/ocr/check-image', {
       method: 'POST',
       body: formData,

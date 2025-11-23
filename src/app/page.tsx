@@ -12,13 +12,13 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Card } from '@/components/ui/card';
 
 const logos = [
-  { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 150, height: 25 },
-  { src: '/img/gemini-ai-logo.png', alt: 'Gemini AI', width: 100, height: 30 },
-  { src: '/img/sheridan-college-logo.png', alt: 'Sheridan College', width: 150, height: 40 },
-  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 80, height: 40 },
-  { src: '/img/dayforce-logo.png', alt: 'Dayforce', width: 120, height: 30 },
-  { src: '/img/mlh-logo.png', alt: 'Major League Hacking', width: 120, height: 50 },
-  { src: '/img/sheridan-fast-logo.png', alt: 'Sheridan FAST', width: 150, height: 30 },
+  { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 150, height: 25, component: null },
+  { src: '/img/gemini-ai-logo.png', alt: 'Gemini AI', width: 100, height: 30, component: null },
+  { src: '/img/sheridan-college-logo.png', alt: 'Sheridan College', width: 150, height: 40, component: null },
+  { src: '/img/ssu-logo.png', alt: 'Sheridan Student Union', width: 80, height: 40, component: null },
+  { src: '/img/dayforce-logo.png', alt: 'Dayforce', width: 120, height: 30, component: null },
+  { src: '/img/mlh-logo.png', alt: 'Major League Hacking', width: 120, height: 50, component: null },
+  { src: '/img/sheridan-fast-logo.png', alt: 'Sheridan FAST', width: 150, height: 30, component: null },
 ];
 
 
@@ -44,11 +44,8 @@ export default function Home() {
     setImagePreview(URL.createObjectURL(file));
 
     try {
-      const formData = new FormData();
-      formData.append('image', file);
-
       // Call the server action to perform OCR
-      const ocrData = await performOcr(formData);
+      const ocrData = await performOcr(file);
       
       const ocrText = ocrData.text;
       
@@ -134,7 +131,7 @@ export default function Home() {
             </Card>
         </div>
       </main>
-      <footer className="py-12 bg-secondary">
+      <footer className="py-12 bg-primary">
         <div className="container mx-auto px-4">
           <div className="relative overflow-hidden group flex flex-col items-center">
             <div className="w-full flex">
