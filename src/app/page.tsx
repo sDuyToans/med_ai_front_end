@@ -10,6 +10,8 @@ import { performOcr } from '@/app/actions';
 import { Loader2, RefreshCw, Terminal, Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Card } from '@/components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from '@/components/ui/label';
 
 const logos = [
   { src: '/img/google-developer-logo.png', alt: 'Google Developer', width: 240, height: 40, component: null },
@@ -21,12 +23,21 @@ const logos = [
   { src: '/img/sheridan-fast-logo.png', alt: 'Sheridan FAST', width: 200, height: 40, component: null },
 ];
 
+const languages = [
+    { value: 'en', label: 'English' },
+    { value: 'es', label: 'Spanish' },
+    { value: 'fr', label: 'French' },
+    { value: 'de', label: 'German' },
+    { value: 'vi', label: 'Vietnamese' },
+]
+
 
 export default function Home() {
   const [explanation, setExplanation] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [language, setLanguage] = useState<string>('en');
   
   useEffect(() => {
     // Clean up the object URL to avoid memory leaks
@@ -45,7 +56,7 @@ export default function Home() {
 
     try {
       // Call the server action to perform OCR and get the explanation
-      const result = await performOcr(file);
+      const result = await performOcr(file, language);
 
       if (result.explanation) {
         setExplanation(result.explanation);
@@ -87,7 +98,24 @@ export default function Home() {
 
               <div className="max-w-2xl mx-auto">
                 {!imagePreview && !isLoading && (
-                  <ImageUpload onImageUpload={handleImageUpload} />
+                  <div className="space-y-4">
+                    <div className="grid w-full max-w-sm items-center gap-1.5 mx-auto">
+                      <Label htmlFor="language" className="text-left">Language</Label>
+                      <Select value={language} onValueChange={setLanguage}>
+                        <SelectTrigger id="language" className="w-full">
+                          <SelectValue placeholder="Select language" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {languages.map((lang) => (
+                            <SelectItem key={lang.value} value={lang.value}>
+                              {lang.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <ImageUpload onImageUpload={handleImageUpload} />
+                  </div>
                 )}
 
                 {isLoading && (

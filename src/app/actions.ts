@@ -1,11 +1,11 @@
 'use server';
 
-export async function performOcr(file: File): Promise<{ explanation: string }> {
+export async function performOcr(file: File, lang: string): Promise<{ explanation: string }> {
   try {
     const formData = new FormData();
     formData.append('file', file);
 
-    const ocrResponse = await fetch('https://nonethnologic-inconsolably-millie.ngrok-free.dev/ocr/check-image', {
+    const ocrResponse = await fetch(`https://nonethnologic-inconsolably-millie.ngrok-free.dev/ocr/check-image/${lang}`, {
       method: 'POST',
       body: formData,
     });
