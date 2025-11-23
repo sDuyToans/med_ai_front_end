@@ -34,27 +34,35 @@ export default function Home() {
       const formData = new FormData();
       formData.append('image', file);
 
+      // Call the local OCR service
       const ocrResponse = await fetch('http://127.0.0.1:8000/ocr/check-image', {
         method: 'POST',
         body: formData,
       });
 
       if (!ocrResponse.ok) {
-        throw new Error('OCR request failed');
+        throw new Error(`OCR service failed with status: ${ocrResponse.status}`);
       }
 
       const ocrData = await ocrResponse.json();
+      
+      if (!ocrData.text) {
+        throw new Error('OCR service did not return any text.');
+      }
+
       const ocrText = ocrData.text;
       
+      // Get explanation from AI using the OCR text
       const result = await getExplanation(ocrText);
+
       if (result.explanation) {
         setExplanation(result.explanation);
       } else {
-        setError('Failed to get an explanation. Please try again.');
+        setError('Failed to get an explanation from the AI. Please try again.');
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      setError('An error occurred while analyzing the prescription.');
+      setError(`An error occurred: ${e.message}`);
     } finally {
       setIsLoading(false);
     }

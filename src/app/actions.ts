@@ -6,7 +6,7 @@ export async function getExplanation(
   ocrText: string
 ): Promise<ExplainPrescriptionOutput> {
   try {
-    const result = await explainPrescription({ ocrText: ocrText });
+    const result = await explainPrescription({ ocrText });
     return result;
   } catch (error) {
     console.error('Error getting explanation from AI:', error);
