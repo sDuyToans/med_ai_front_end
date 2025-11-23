@@ -3,6 +3,7 @@ import { useState, useRef } from 'react';
 import { UploadCloud } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { Input } from './ui/input';
 
 interface ImageUploadProps {
   onImageUpload: (file: File) => void;
@@ -58,14 +59,14 @@ export function ImageUpload({ onImageUpload }: ImageUploadProps) {
     <form
       onDragEnter={handleDrag}
       onSubmit={(e) => e.preventDefault()}
-      className="w-full"
+      className="w-full flex justify-center"
     >
       <div
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
-        className={`p-8 border-2 border-dashed rounded-lg transition-colors duration-200 text-center
+        className={`p-4 border-2 border-dashed rounded-lg transition-colors duration-200 text-center
           ${dragActive ? 'border-primary bg-primary/10' : 'border-border bg-card'}`
         }
       >
@@ -76,17 +77,11 @@ export function ImageUpload({ onImageUpload }: ImageUploadProps) {
           className="hidden"
           onChange={handleChange}
         />
-        <div className="flex flex-col items-center justify-center space-y-4">
-          <div className="p-4 bg-primary/10 rounded-full">
-            <UploadCloud className="h-12 w-12 text-primary" />
-          </div>
-          <p className="text-center text-muted-foreground">
-            <span className="font-semibold text-primary">Click to upload</span> or drag and drop
-          </p>
-          <p className="text-xs text-muted-foreground">PNG, JPG, or GIF</p>
-          <Button onClick={onButtonClick} variant="outline" className="bg-accent text-accent-foreground hover:bg-accent/90 mt-4">
-            Browse File
-          </Button>
+        <div className="flex items-center space-x-2">
+            <Input readOnly placeholder="Upload your prescription" className="cursor-pointer" onClick={onButtonClick} />
+             <Button onClick={onButtonClick} className="bg-accent text-accent-foreground hover:bg-accent/90">
+                Submit
+             </Button>
         </div>
       </div>
     </form>
