@@ -59,7 +59,7 @@ export function ImageUpload({ onImageUpload }: ImageUploadProps) {
     <form
       onDragEnter={handleDrag}
       onSubmit={(e) => e.preventDefault()}
-      className="w-full flex justify-center"
+      className="w-full"
     >
       <div
         onDragEnter={handleDrag}
@@ -67,7 +67,7 @@ export function ImageUpload({ onImageUpload }: ImageUploadProps) {
         onDragOver={handleDrag}
         onDrop={handleDrop}
         className={`p-4 border-2 border-dashed rounded-lg transition-colors duration-200 text-center
-          ${dragActive ? 'border-primary bg-primary/10' : 'border-border bg-card'}`
+          ${dragActive ? 'border-primary bg-primary/10' : 'border-border bg-background'}`
         }
       >
         <input
@@ -77,10 +77,13 @@ export function ImageUpload({ onImageUpload }: ImageUploadProps) {
           className="hidden"
           onChange={handleChange}
         />
-        <div className="flex items-center space-x-2">
-            <Input readOnly placeholder="Upload your prescription" className="cursor-pointer" onClick={onButtonClick} />
-             <Button onClick={onButtonClick} className="bg-accent text-accent-foreground hover:bg-accent/90">
-                Submit
+        <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <div className="w-full flex-grow relative flex items-center">
+                <UploadCloud className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input readOnly placeholder="Click or drag to upload your prescription" className="pl-10 cursor-pointer w-full" onClick={onButtonClick} />
+            </div>
+             <Button onClick={onButtonClick}>
+                Upload & Scan
              </Button>
         </div>
       </div>

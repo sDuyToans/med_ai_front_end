@@ -9,6 +9,7 @@ import { getExplanation, performOcr } from '@/app/actions';
 import { Loader2, RefreshCw, Terminal, Youtube, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { DayforceLogo } from '@/components/dayforce-logo';
+import { Card } from '@/components/ui/card';
 
 const logos = [
   "Google Developer",
@@ -77,11 +78,11 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       <Header />
-      <main className="flex-grow flex items-center justify-center bg-background">
+      <main className="flex-grow flex items-center justify-center">
         <div className="container mx-auto px-4 py-8 md:py-12">
-            <div className="bg-white/70 rounded-lg p-8 md:p-16 text-center">
+            <Card className="bg-card/80 rounded-lg p-8 md:p-16 text-center shadow-lg border-none">
               <div className="max-w-3xl mx-auto">
                 <h1 className="text-3xl md:text-5xl font-bold font-headline text-foreground mb-4">
                   Understand Your Prescription in Seconds
@@ -121,7 +122,7 @@ export default function Home() {
                     </div>
                     {explanation && <ExplanationCard explanation={explanation} />}
                     <div className="text-center mt-8">
-                      <Button onClick={handleReset} variant="outline" size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                      <Button onClick={handleReset} variant="outline" size="lg">
                         <RefreshCw className="mr-2 h-4 w-4" />
                         Scan Another Prescription
                       </Button>
@@ -129,10 +130,10 @@ export default function Home() {
                   </div>
                 )}
               </div>
-            </div>
+            </Card>
         </div>
       </main>
-      <footer className="py-12 bg-primary">
+      <footer className="py-12 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="relative overflow-hidden group flex flex-col items-center">
             <div className="w-full flex">
@@ -140,9 +141,9 @@ export default function Home() {
                 {[...logos, ...logos].map((logo, index) => (
                   <div key={index} className="flex-shrink-0 w-64 flex items-center justify-center h-10">
                     {typeof logo === 'string' ? (
-                      <span className="text-xl font-semibold text-primary-foreground/80">{logo}</span>
+                      <span className="text-xl font-semibold text-secondary-foreground/80">{logo}</span>
                     ) : (
-                      logo
+                      <div className="text-secondary-foreground/80">{logo}</div>
                     )}
                   </div>
                 ))}

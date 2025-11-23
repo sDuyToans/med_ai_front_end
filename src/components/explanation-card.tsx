@@ -7,11 +7,11 @@ interface ExplanationCardProps {
 
 const getIconForTitle = (title: string) => {
   const lowerTitle = title.toLowerCase();
-  if (lowerTitle.includes('medication')) return <Pill className="h-5 w-5 text-primary-foreground" />;
-  if (lowerTitle.includes('dosage')) return <Beaker className="h-5 w-5 text-primary-foreground" />;
-  if (lowerTitle.includes('instructions') || lowerTitle.includes('frequency')) return <Clock className="h-5 w-5 text-primary-foreground" />;
+  if (lowerTitle.includes('medication')) return <Pill className="h-5 w-5 text-primary" />;
+  if (lowerTitle.includes('dosage')) return <Beaker className="h-5 w-5 text-primary" />;
+  if (lowerTitle.includes('instructions') || lowerTitle.includes('frequency')) return <Clock className="h-5 w-5 text-primary" />;
   if (lowerTitle.includes('warning') || lowerTitle.includes('side effect')) return <AlertTriangle className="h-5 w-5 text-destructive" />;
-  return <FileText className="h-5 w-5 text-primary-foreground" />;
+  return <FileText className="h-5 w-5 text-primary" />;
 };
 
 export function ExplanationCard({ explanation }: ExplanationCardProps) {
@@ -43,7 +43,7 @@ export function ExplanationCard({ explanation }: ExplanationCardProps) {
             if (line.startsWith('*') || line.startsWith('-')) {
                 return (
                     <li key={index} className="flex items-start text-base leading-relaxed">
-                        <span className="text-primary-foreground mr-3 mt-1.5 font-bold">•</span>
+                        <span className="text-primary mr-3 mt-1.5 font-bold">•</span>
                         <span>{line.substring(1).trim()}</span>
                     </li>
                 );
@@ -56,11 +56,11 @@ export function ExplanationCard({ explanation }: ExplanationCardProps) {
     };
 
     return (
-        <Card className="shadow-lg animate-in fade-in-50 duration-500 w-full text-left bg-primary/80 text-primary-foreground">
+        <Card className="shadow-lg animate-in fade-in-50 duration-500 w-full text-left bg-card text-card-foreground border-none">
             <CardHeader>
                 <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary-foreground/10 rounded-full">
-                        <FileText className="h-6 w-6 text-primary-foreground" />
+                    <div className="p-3 bg-primary/10 rounded-full">
+                        <FileText className="h-6 w-6 text-primary" />
                     </div>
                     <CardTitle className="text-2xl font-headline">Your Prescription Explained</CardTitle>
                 </div>

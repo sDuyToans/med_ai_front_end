@@ -4,25 +4,25 @@ import Link from 'next/link';
 
 export function Header() {
   return (
-    <header className="bg-primary">
+    <header className="bg-background border-b">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center">
-            <Stethoscope className="h-8 w-8 text-foreground" />
+            <div className="p-2 bg-primary rounded-full">
+                <Stethoscope className="h-6 w-6 text-primary-foreground" />
+            </div>
             <h1 className="ml-3 text-2xl font-bold font-headline text-foreground">
             MediScan AI
             </h1>
         </Link>
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-primary-foreground ml-12">
-          <a href="#" className="hover:text-foreground">Products</a>
-          <a href="#" className="hover:text-foreground">Community</a>
-          <a href="#" className="hover:text-foreground">Resources</a>
-          <a href="#" className="hover:text-foreground">Pricing</a>
-          <a href="#" className="hover:text-foreground">Contact</a>
-          <a href="#" className="hover:text-foreground">Link</a>
+        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-foreground">
+          <a href="#" className="hover:text-primary">Products</a>
+          <a href="#" className="hover:text-primary">Community</a>
+          <a href="#" className="hover:text-primary">Resources</a>
+          <a href="#" className="hover:text-primary">Pricing</a>
         </nav>
         <div className="flex items-center space-x-2">
-            <Button variant="ghost">Sign in</Button>
-            <Button className="bg-accent text-accent-foreground hover:bg-accent/90">Register</Button>
+            <Button variant="ghost">Sign In</Button>
+            <Button>Register</Button>
         </div>
       </div>
     </header>
